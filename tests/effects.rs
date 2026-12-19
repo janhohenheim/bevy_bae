@@ -196,11 +196,7 @@ fn assert_effects(behavior: impl Bundle, props: Vec<Vec<(&'static str, Value)>>)
         actual_props
     );
 
-    for (i, (expected, actual)) in expected_props
-        .into_iter()
-        .zip(actual_props.into_iter())
-        .enumerate()
-    {
+    for (i, (expected, actual)) in expected_props.into_iter().zip(actual_props).enumerate() {
         assert_eq!(
             expected.len(),
             actual.len(),
@@ -208,9 +204,7 @@ fn assert_effects(behavior: impl Bundle, props: Vec<Vec<(&'static str, Value)>>)
             expected,
             actual
         );
-        for (j, (expected_props, actual_props)) in
-            expected.into_iter().zip(actual.into_iter()).enumerate()
-        {
+        for (j, (expected_props, actual_props)) in expected.into_iter().zip(actual).enumerate() {
             assert_eq!(
                 expected_props.iter().len(),
                 actual_props.iter().len(),
@@ -219,7 +213,7 @@ fn assert_effects(behavior: impl Bundle, props: Vec<Vec<(&'static str, Value)>>)
                 actual_props
             );
             for ((expected_key, expected_value), (actual_key, actual_value)) in
-                expected_props.into_iter().zip(actual_props.into_iter())
+                expected_props.into_iter().zip(actual_props)
             {
                 assert_eq!(expected_key, actual_key);
                 assert_eq!(expected_value, actual_value);
