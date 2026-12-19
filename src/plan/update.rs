@@ -76,7 +76,7 @@ fn update_plan_inner(
     let mut world_state = world.entity(update.entity).props().clone();
     let mut initial_conditions = Vec::new();
     if let Some(condition_relations) = world.get::<Conditions>(root) {
-        for (entity, condition) in conditions.iter_many(world, condition_relations) {
+        for (entity, condition) in conditions.iter_many(world, condition_relations).matched() {
             let is_fulfilled = condition.is_fullfilled(&mut world_state);
             if !is_fulfilled {
                 world.entity_mut(root).insert(Plan::default());
@@ -154,7 +154,7 @@ fn update_plan_inner(
     if !plan.is_empty()
         && let Some(effect_relations) = world.get::<Effects>(root)
     {
-        for effect in effects.iter_many(world, effect_relations) {
+        for effect in effects.iter_many(world, effect_relations).matched() {
             plan.back_mut().unwrap().effects.push(effect);
         }
     }

@@ -6,7 +6,7 @@ use crate::prelude::*;
 pub(crate) struct BaeTaskPresent(bool);
 
 pub(crate) fn insert_bae_task_present_on_add<T: Component>(
-    add: On<Add, T>,
+    add: On<Add<T>>,
     mut present: Query<&mut BaeTaskPresent, Allow<Disabled>>,
     names: Query<NameOrEntity>,
 ) {
@@ -26,7 +26,7 @@ pub(crate) fn insert_bae_task_present_on_add<T: Component>(
 }
 
 pub(crate) fn remove_bae_task_present_on_remove<T: Component>(
-    remove: On<Remove, T>,
+    remove: On<Remove<T>>,
     mut commands: Commands,
 ) {
     commands

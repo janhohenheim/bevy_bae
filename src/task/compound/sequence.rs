@@ -48,7 +48,7 @@ fn decompose_sequence(
     let Ok(tasks) = task_relations.get(world, ctx.compound_task) else {
         return DecomposeResult::Failure;
     };
-    individual_tasks_scratch.extend(individual_tasks.iter_many(world, tasks).map(
+    individual_tasks_scratch.extend(individual_tasks.iter_many(world, tasks).matched().map(
         |(task_entity, has_operator, compound_task, condition_relations, effect_relations)| {
             (
                 task_entity,
@@ -65,7 +65,10 @@ fn decompose_sequence(
     {
         let mut individual_conditions = Vec::new();
         if let Some(condition_relations) = condition_relations {
-            for (entity, condition) in conditions.iter_many(world, condition_relations.iter()) {
+            for (entity, condition) in conditions
+                .iter_many(world, condition_relations.iter())
+                .matched()
+            {
                 if !condition.is_fullfilled(&mut ctx.world_state) {
                     return DecomposeResult::Failure;
                 }
@@ -113,7 +116,7 @@ fn decompose_sequence(
             return DecomposeResult::Failure;
         }
         if let Some(effect_relations) = effect_relations {
-            for (entity, effect) in effects.iter_many(world, effect_relations.iter()) {
+            for (entity, effect) in effects.iter_many(world, effect_relations.iter()).matched() {
                 effect.apply(&mut ctx.world_state);
                 ctx.plan.back_mut().unwrap().effects.push(entity);
             }
