@@ -1,6 +1,6 @@
 //! Contains the [`UpdatePlan`] [`EntityEvent`].
 
-use bevy_ecs::error::{DefaultErrorHandler, HandleError as _};
+use bevy_ecs::error::FallbackErrorHandler;
 use bevy_ecs::system::command::run_system_cached_with;
 use core::marker::PhantomData;
 
@@ -49,7 +49,7 @@ pub struct ReplacePlan {
 pub(crate) fn update_plan(
     update: On<UpdatePlan>,
     mut commands: Commands,
-    error_handler: Option<Res<DefaultErrorHandler>>,
+    error_handler: Option<Res<FallbackErrorHandler>>,
 ) {
     let entity = update.entity;
     let error_handler = error_handler.map(|h| *h).unwrap_or_default();
@@ -76,7 +76,7 @@ fn update_plan_inner(
     let mut world_state = world.entity(update.entity).props().clone();
     let mut initial_conditions = Vec::new();
     if let Some(condition_relations) = world.get::<Conditions>(root) {
-        for (entity, condition) in conditions.iter_many(world, condition_relations) {
+        for (entity, condition) in conditions.iter_many(world, condition_relations).matched() {
             let is_fulfilled = condition.is_fullfilled(&mut world_state);
             if !is_fulfilled {
                 world.entity_mut(root).insert(Plan::default());
@@ -154,7 +154,7 @@ fn update_plan_inner(
     if !plan.is_empty()
         && let Some(effect_relations) = world.get::<Effects>(root)
     {
-        for effect in effects.iter_many(world, effect_relations) {
+        for effect in effects.iter_many(world, effect_relations).matched() {
             plan.back_mut().unwrap().effects.push(effect);
         }
     }

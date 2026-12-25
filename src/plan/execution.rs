@@ -37,6 +37,7 @@ pub(crate) fn execute_plan(
             condition_scratch.extend(
                 conditions
                     .iter_many(world, planned_operator.conditions.iter())
+                    .matched()
                     .map(|(name, condition)| (name.entity, name.name.cloned(), condition.clone())),
             );
             let mut entity_mut = world.entity_mut(plan_entity);
@@ -107,6 +108,7 @@ pub(crate) fn execute_plan(
                 effects_scratch.extend(
                     effects
                         .iter_many(world, step.effects.iter())
+                        .matched()
                         .map(|(name, effect)| (name.entity, name.name.cloned(), effect.clone())),
                 );
                 let mut entity = world.entity_mut(plan_entity);
