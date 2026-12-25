@@ -21,7 +21,7 @@ bevy_ptr = { version = "0.20", default-features = false }
 bevy_utils = { version = "0.20", default-features = false }
 tracing = "0.1"
 
-bevy_mod_props = "2"
+bevy_mod_props = { version = "4", git = "https://github.com/bruits/bevy_mod_props", rev = "64d7a538eaf6fe837c296670ae307c58a574275c" }
 
 estr = { version = "1" }
 variadics_please = "1"
